@@ -1,62 +1,62 @@
-# Apex Legends ｜ Season 31 1080p 低延遲 videoconfig
+# Apex Legends | Season 31 1080p low-latency videoconfig
 
-2026-12-27 更新，適用 Season 31。本版為已驗證的低延遲 `videoconfig.txt`，針對掉幀與輸入延遲調整顯示模式、反鋸齒、陰影與布娃娃碰撞。解析度維持 1920 × 1080。
+Updated 2026-12-27 for Season 31. This is the verified low-latency `videoconfig.txt` for frame drops and input latency. Resolution stays 1920 x 1080.
 
-目前設定檔：[Season 31/videoconfig.txt](Season%2031/videoconfig.txt)。[Season 18 原檔](Season%2018/videoconfig.txt) 仍保留供歷史比對。
+Current config: [Season 31/videoconfig.txt](Season%2031/videoconfig.txt). The [Season 18 original](Season%2018/videoconfig.txt) is kept for historical comparison.
 
-## 先套用遊戲設定
+## Apply the config
 
-1. 關閉遊戲，備份 `%USERPROFILE%\Saved Games\Respawn\Apex\local\videoconfig.txt`。若先前設成唯讀，先解除。
-2. 將本倉庫的 [Season 31/videoconfig.txt](Season%2031/videoconfig.txt) 複製到 `%USERPROFILE%\Saved Games\Respawn\Apex\local\videoconfig.txt`。
-3. 複製完成後，將該檔設成 **唯讀**（Read-Only），避免遊戲或啟動器覆寫。
-4. 依下方啟動選項設定 Steam 或 EA app，再開啟遊戲確認解析度、全螢幕與 FPS 上限。
+1. Close the game and back up `%USERPROFILE%\Saved Games\Respawn\Apex\local\videoconfig.txt`. If the file is Read-Only, clear that flag first.
+2. Copy [Season 31/videoconfig.txt](Season%2031/videoconfig.txt) to `%USERPROFILE%\Saved Games\Respawn\Apex\local\videoconfig.txt`.
+3. After copying, set that file to **Read-Only** so the game or launcher cannot overwrite it.
+4. Set the Steam or EA app launch options below, then start the game and confirm resolution, fullscreen, and the FPS cap.
 
-若「儲存的遊戲」已重新導向，請改用實際的 local 目錄。還原時先解除唯讀，再把步驟 1 的備份放回。
+If Saved Games is redirected, use the actual `local` folder. To restore, clear Read-Only and put the backup from step 1 back in place.
 
-## 2026-12-27 關鍵修正
+## 2026-12-27 fixes
 
-| 欄位 | 值 | 目的 |
+| Setting | Value | Purpose |
 | --- | --- | --- |
-| `setting.nowindowborder` + `setting.fullscreen` | `"0"` + `"1"` | 真正的獨佔全螢幕 |
-| `setting.mat_antialias_mode` | `"0"` | 關閉 TSAA |
-| `setting.csm_enabled` | `"0"` | 關閉級聯陰影貼圖 |
-| `setting.cl_ragdoll_self_collision` | `"0"` | 關閉布娃娃自身碰撞 |
+| `setting.nowindowborder` + `setting.fullscreen` | `"0"` + `"1"` | True exclusive fullscreen |
+| `setting.mat_antialias_mode` | `"0"` | TSAA off |
+| `setting.csm_enabled` | `"0"` | Cascaded shadow maps off |
+| `setting.cl_ragdoll_self_collision` | `"0"` | Ragdoll self-collision off |
 
-其餘欄位一併寫入本版設定，包括 1080p、關閉垂直同步、關閉體積光與體積霧、陰影關閉，以及 `configversion` 10。
+The rest of this file also sets 1080p, VSync off, volumetric lighting and fog off, shadows off, and `configversion` 10.
 
-## 啟動選項
+## Launch options
 
-Steam 或 EA app 的 Apex 啟動選項只保留一條 FPS 限制。檢查驅動及 RTSS 是否另有限制。
+Keep only one FPS cap in the Steam or EA app launch options. Check whether the driver or RTSS is also limiting FPS.
 
-1080p、269 FPS 上限：
+1080p, 269 FPS cap:
 
 ```text
 -novid +fps_max 269 +lobby_max_fps 60 -no_render_on_input_thread
 ```
 
-1080p、240Hz 螢幕（例如 RTX 4060 Ti 16GB）沿用同一份 `videoconfig.txt`：
+1080p, 240Hz monitor (for example RTX 4060 Ti 16GB): use the same `videoconfig.txt`.
 
-- 有 G-Sync：`+fps_max 237`
-- 無 G-Sync：`+fps_max 240`
+- With G-Sync: `+fps_max 237`
+- Without G-Sync: `+fps_max 240`
 
-240Hz 範例（有 G-Sync）：
+240Hz example (G-Sync):
 
 ```text
 -novid +fps_max 237 +lobby_max_fps 60 -no_render_on_input_thread
 ```
 
-240Hz 範例（無 G-Sync）：
+240Hz example (no G-Sync):
 
 ```text
 -novid +fps_max 240 +lobby_max_fps 60 -no_render_on_input_thread
 ```
 
-## 先前工具與歷史檔
+## Older tool and historical file
 
-[build_profile.py](build_profile.py) 仍可用於從本機現有設定產生可還原的 1080p 候選檔，但不會寫入本版全部欄位。目前建議直接套用 [Season 31/videoconfig.txt](Season%2031/videoconfig.txt)。
+[build_profile.py](build_profile.py) can still build a reversible 1080p candidate from the installed config, but it does not write every field in this version. Prefer [Season 31/videoconfig.txt](Season%2031/videoconfig.txt).
 
-[Season 18 原檔](Season%2018/videoconfig.txt) 當時已使用 1080p、關閉同步與反鋸齒。本版不沿用舊版的 configversion 7、stream_memory 0 或 gamma 0.85。
+The [Season 18 original](Season%2018/videoconfig.txt) already used 1080p with VSync and anti-aliasing off. This version does not keep the old `configversion` 7, `stream_memory` 0, or `gamma` 0.85 values.
 
-## 參考資料
+## References
 
-[EA 畫質設定](https://help.ea.com/en/articles/apex-legends/best-settings-pc/) · [EA FPS 限制](https://help.ea.com/en/articles/apex-legends/change-and-cap-fps/)
+[EA graphics settings](https://help.ea.com/en/articles/apex-legends/best-settings-pc/) · [EA FPS cap](https://help.ea.com/en/articles/apex-legends/change-and-cap-fps/)
